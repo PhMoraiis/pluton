@@ -3,6 +3,7 @@ import type { TagDTO } from '@pluton/shared';
 import { useState } from 'react';
 import { Modal } from '../Modal';
 import { apiFetch } from '../../lib/api';
+import { chipColors } from '../../lib/chipColors';
 import { friendlyError } from '../../lib/errors';
 import { useCanWrite } from '../../lib/online';
 import { PALETTE } from '../../lib/palette';
@@ -70,7 +71,7 @@ export function TagsSection() {
               <span>
                 <span
                   className="inline-block max-w-full truncate rounded px-1.5 py-0.5 text-xs font-medium"
-                  style={{ backgroundColor: `${t.color}33`, color: t.color }}
+                  style={chipColors(t.color)}
                 >
                   {t.name}
                 </span>

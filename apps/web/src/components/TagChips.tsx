@@ -1,4 +1,5 @@
 import type { TagDTO } from '@pluton/shared';
+import { chipColors } from '../lib/chipColors';
 
 /** Etiquetas conhecidas do lançamento, na ordem `sortOrder`/nome; ids desconhecidos são ignorados. */
 export function TagChips({
@@ -22,7 +23,7 @@ export function TagChips({
         <span
           key={t.id}
           className="inline-block max-w-full truncate rounded px-1.5 py-0.5 text-xs font-medium"
-          style={{ backgroundColor: `${t.color}33`, color: t.color }}
+          style={chipColors(t.color)}
         >
           {t.name}
         </span>
