@@ -53,8 +53,9 @@ export function chipColors(hex: string): ChipColors {
     return { backgroundColor: hex, color: lightRatio >= darkRatio ? LIGHT_TEXT : DARK_TEXT };
   }
   for (let t = 0.01; t <= 1; t += 0.01) {
-    const darker = bg.map((v) => v * (1 - t)) as Rgb;
-    if (ratio(light, darker) >= MIN_CONTRAST) return { backgroundColor: toHex(darker), color: LIGHT_TEXT };
+    // Confere o hex já arredondado: é ele que vai para a tela.
+    const darker = toHex(bg.map((v) => v * (1 - t)) as Rgb);
+    if (ratio(light, parseHex(darker)) >= MIN_CONTRAST) return { backgroundColor: darker, color: LIGHT_TEXT };
   }
   return { backgroundColor: '#000000', color: LIGHT_TEXT };
 }

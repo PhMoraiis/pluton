@@ -41,6 +41,27 @@ describe('chipColors', () => {
     expect(chipColors('#000000').color).toBe('#FFFFFF');
   });
 
+  test('garantia vale para o hex devolvido (arredondado), não só para o cálculo interno', () => {
+    // #8C7D58 passava de 4,5:1 antes do arredondamento e caía para 4,47:1 no hex devolvido.
+    const r = chipColors('#8C7D58');
+    expect(contrastRatio(r.color, r.backgroundColor)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  test('varredura do espaço de cores: todo resultado atinge 4,5:1', () => {
+    const failures: string[] = [];
+    const step = 0x07;
+    for (let r = 0; r <= 0xff; r += step) {
+      for (let g = 0; g <= 0xff; g += step) {
+        for (let b = 0; b <= 0xff; b += step) {
+          const hex = `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+          const out = chipColors(hex);
+          if (contrastRatio(out.color, out.backgroundColor) < 4.5) failures.push(hex);
+        }
+      }
+    }
+    expect(failures).toEqual([]);
+  });
+
   test.each(['', 'red', '#12345'])('hex inválido (%j) cai no chip neutro', (hex) => {
     expect(chipColors(hex)).toEqual({ backgroundColor: '#5A5A5A', color: '#FFFFFF' });
   });
