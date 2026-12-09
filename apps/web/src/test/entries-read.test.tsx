@@ -407,7 +407,7 @@ describe('EntriesPage (leitura)', () => {
       await screen.findByText('Netflix');
       const rows = within(screen.getByRole('table', { name: 'Lançamentos de despesas' })).getAllByRole('row');
       const netflix = rows.find((r) => /Netflix/.test(r.textContent ?? ''))!;
-      expect(within(netflix).getByText('Assinatura')).toHaveStyle({ color: '#D9730D' });
+      expect(within(netflix).getByText('Assinatura')).toHaveStyle({ backgroundColor: '#D9730D', color: '#191919' });
       expect(within(netflix).getByText('Streaming')).toBeInTheDocument();
       const spotify = rows.find((r) => /Spotify/.test(r.textContent ?? ''))!;
       expect(within(spotify).getByText('Assinatura')).toBeInTheDocument();
